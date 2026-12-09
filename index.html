@@ -403,7 +403,7 @@ html,body{background:#fff!important;color:#111!important}
     <p style="color:var(--mute);font-size:14.5px" data-i18n="sy.hint">Click a channel to take it offline. When it returns, its queued orders are retried.</p>
   </div></div>
 
-  <div class="panelbox" id="t-call" role="tabpanel" aria-labelledby="b-call" hidden><div class="two" style="grid-template-columns:1fr 1fr">
+  <div class="panelbox" id="t-call" role="tabpanel" aria-labelledby="b-call" hidden><div class="two two-eq">
     <div><div class="mono sim" data-i18n="sim">Illustration, sample data</div><div class="wave" id="wave"></div><div class="said" id="said"></div>
       <div class="sw"><button id="mask" aria-pressed="false" aria-label="Mask personal data"></button><span data-i18n="ca.mask">Mask personal data before analysis</span></div></div>
     <div class="explain"><h3 data-i18n="ca.h">Scored against your own rubric.</h3><div class="rub" id="rub"></div><div class="ctl"><button class="pbtn" id="ana" data-i18n="ca.go">Analyze again</button></div></div>
@@ -519,6 +519,90 @@ footer{border-top:1px solid var(--line);padding:22px 0 46px;color:var(--mute);fo
 .hintk{position:fixed;bottom:18px;inset-inline-end:18px;z-index:45;font:500 12px var(--mono);color:var(--mute);border:1px solid var(--line);background:rgba(6,13,27,.8);padding:8px 12px;border-radius:99px}
 @media (max-width:700px){.hintk{display:none}}
 </style>
+<style>
+/* ===== phone tuning ===== */
+.chip{direction:ltr;unicode-bidi:isolate}
+.chips{direction:inherit}
+.strip strong{direction:ltr;unicode-bidi:isolate}
+
+.two-eq{grid-template-columns:1fr 1fr}
+@media (max-width:860px){.two.two-eq{grid-template-columns:1fr}}
+@media (max-width:700px){
+.panelbox{padding:16px 14px;min-height:0}
+.two{gap:22px}
+.phone{width:100%;max-width:300px;padding:12px}
+.chat{height:300px}
+.syncwrap canvas{height:260px}
+.tt{gap:12px}
+.tm b{font-size:24px}
+}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+@media (max-width:700px){
+.wrap{padding:0 18px}
+.top .wrap{height:56px;gap:8px}
+.hero{padding:30px 0 12px;min-height:0;display:block}
+.hero .tag{margin-bottom:16px;font-size:10.5px;letter-spacing:.06em}
+.name{font-size:clamp(42px,13.4vw,64px)}
+[lang="fa"] .name{font-size:clamp(46px,14.5vw,70px)}
+.name .row:nth-child(2){-webkit-text-stroke:1.6px var(--ivory)}
+.role{margin-top:16px;font-size:clamp(15px,4.4vw,19px)}
+.lead{font-size:16.5px;line-height:1.6;margin-top:16px}
+.cta{gap:10px;margin-top:22px}
+.cta .btn{flex:1 1 calc(50% - 5px);text-align:center;padding:13px 10px;font-size:14px}
+.clock{margin-top:22px;gap:8px 14px}
+.hgrid{gap:26px}
+.pwrap{max-width:236px;justify-self:center;margin:6px auto 0}
+.orn{width:58px;height:58px;top:-16px;inset-inline-end:-16px}
+.strip{margin-top:26px}
+.strip>div{padding:16px 16px}
+.strip strong{font-size:30px}
+.strip span{font-size:13px;margin-top:6px}
+.sec{padding:52px 0}
+.sec .head{margin-bottom:22px}
+.sec .head h2{font-size:clamp(26px,7.8vw,34px);max-width:none}
+.sec .head p{font-size:15.5px;line-height:1.6}
+.card{padding:20px 18px}
+.card h3{font-size:22px}
+.card.feat{padding:18px 16px;gap:16px}
+.card.feat h3{font-size:26px}
+.fv{padding:12px}
+.fv .wave{overflow:hidden;height:46px}
+.wave{overflow:hidden}
+.wave i:nth-child(n+36){display:none}
+.tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;white-space:nowrap;padding:10px 14px;scroll-snap-align:start}
+.lab .panel,.lab [role="tabpanel"]{max-width:100%}
+.gal{margin-inline:-18px;padding-inline:18px;gap:12px}
+.gal figure{flex-basis:88%}
+.scrub b{font-size:30px}
+.gradpic{position:static;max-width:260px;margin-inline:auto}
+.contact{padding:64px 0 30px}
+.contact h2{font-size:clamp(28px,8.4vw,40px);max-width:none}
+.contact .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contact .cta .btn{width:100%;flex:none;white-space:nowrap}
+.contact .cta .btn.solid{grid-column:1/-1}
+.contact address{font-size:13px;line-height:1.7;direction:ltr}
+.stbtn{bottom:max(12px,env(safe-area-inset-bottom));inset-inline-start:12px;padding:7px 12px;font-size:11px}
+.term{padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.pal{padding-top:8vh}
+.pal input{font-size:16px}
+footer{padding-bottom:70px}
+.toast{max-width:calc(100vw - 28px)}
+}
+@media (max-width:380px){
+.wrap{padding:0 14px}
+.name{font-size:clamp(38px,13vw,52px)}
+.cta .btn{flex-basis:100%}
+.contact .cta{grid-template-columns:1fr}
+.strip strong{font-size:26px}
+.tabs,.gal{margin-inline:-14px;padding-inline:14px}
+}
+@media (max-width:700px) and (orientation:landscape){.hero{padding:20px 0}.term{align-items:center}}
+</style>
+
 <section class="contact" id="contact"><div class="wrap">
   <div class="mono" data-i18n="ct.k">07 / Contact</div>
   <h2 data-i18n-html="ct.h">If you need something <em>built and kept running</em>, write to me.</h2>
